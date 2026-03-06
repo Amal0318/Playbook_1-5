@@ -1,0 +1,583 @@
+/**
+ * Global Styles
+ * Design Thinking Heroes — Professional Dark Editorial UI
+ */
+
+/* ===================================
+   CSS Variables — Dark Professional
+   =================================== */
+:root {
+  /* Backgrounds */
+  --bg-0: #080808;
+  --bg-1: #111112;
+  --bg-2: #18181B;
+  --bg-3: #212126;
+
+  /* Borders */
+  --border-subtle:  rgba(255,255,255,0.07);
+  --border-default: rgba(255,255,255,0.12);
+  --border-strong:  rgba(255,255,255,0.22);
+
+  /* Text */
+  --text-1: #F5F5F7;
+  --text-2: rgba(245,245,247,0.58);
+  --text-3: rgba(245,245,247,0.32);
+
+  /* Accent */
+  --accent:   #6C63FF;
+  --accent-2: #00FFA3;
+  --danger:   #FF3B30;
+  --warning:  #FF9500;
+  --success:  #30D158;
+
+  /* Legacy compat (referenced by many components) */
+  --color-primary: #6C63FF;
+  --color-primary-light: #9D97FF;
+  --color-primary-dark: #4B44CC;
+  --color-red:    #FF453A;
+  --color-orange: #FF9500;
+  --color-yellow: #FFD60A;
+  --color-green:  #30D158;
+  --color-blue:   #0A84FF;
+  --color-purple: #BF5AF2;
+  --color-pink:   #FF375F;
+  --color-teal:   #5AC8FA;
+  --bg-primary:   linear-gradient(135deg, #6C63FF 0%, #00FFA3 100%);
+  --bg-secondary: var(--bg-1);
+  --bg-fun:       var(--bg-0);
+  --text-dark:    var(--text-1);
+  --text-light:   var(--text-2);
+  --text-white:   #ffffff;
+  --card-bg:      var(--bg-2);
+  --card-shadow:  rgba(0,0,0,0.4);
+
+  /* Spacing */
+  --spacing-xs:  0.2rem;
+  --spacing-sm:  0.4rem;
+  --spacing-md:  0.8rem;
+  --spacing-lg:  1.15rem;
+  --spacing-xl:  1.5rem;
+  --spacing-xxl: 2rem;
+
+  /* Border Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   24px;
+  --radius-full: 50%;
+
+  /* Font Family */
+  --font-primary: 'Inter', sans-serif;
+  --font-heading: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Font Sizes */
+  --font-xs:   0.72rem;
+  --font-sm:   0.82rem;
+  --font-md:   0.95rem;
+  --font-lg:   1.05rem;
+  --font-xl:   1.18rem;
+  --font-xxl:  1.45rem;
+  --font-xxxl: 2rem;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.45s ease;
+}
+
+/* ===================================
+   Reset & Base Styles
+   =================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;   /* base — scales all rem values */
+  overflow-x: hidden; /* prevent horizontal scroll on mobile */
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-0);
+  color: var(--text-1);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  letter-spacing: 0.008em;
+}
+
+/* Apply the heading font to all heading elements globally */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================================
+   Typography
+   =================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-dark);
+}
+
+h1 {
+  font-size: var(--font-xxxl);
+}
+
+h2 {
+  font-size: var(--font-xxl);
+}
+
+h3 {
+  font-size: var(--font-xl);
+}
+
+p {
+  font-size: var(--font-md);
+  color: var(--text-light);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 0.6rem 1.4rem;
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background: var(--bg-2);
+  color: var(--text-1);
+  transition: all var(--transition-normal);
+  min-height: 40px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: var(--bg-3);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: var(--bg-2);
+  border-color: var(--border-default);
+  color: var(--text-2);
+}
+.btn-secondary:hover {
+  color: var(--text-1);
+}
+
+.btn-success {
+  background: var(--success);
+  border-color: var(--success);
+  color: #000;
+  font-weight: 700;
+}
+
+.btn-complete {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.75rem 2rem;
+}
+
+/* ===================================
+   Form Elements
+   =================================== */
+input[type="text"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.18);
+  background: var(--bg-3);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ===================================
+   Success & Error Messages
+   =================================== */
+.success-message {
+  background: rgba(48,209,88,0.12);
+  border: 1px solid rgba(48,209,88,0.3);
+  color: var(--success);
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  font-weight: 600;
+  text-align: center;
+  margin: var(--spacing-lg) 0;
+  animation: bounceIn 0.5s ease;
+}
+
+.error-message {
+  background: rgba(255,59,48,0.12);
+  border: 1px solid rgba(255,59,48,0.3);
+  color: var(--danger);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* ===================================
+   Loading Spinner
+   =================================== */
+.loading-spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ===================================
+   GAME ANIMATION KEYFRAMES
+   =================================== */
+
+/* Character bobbling up/down in strip */
+@keyframes bobble {
+  0%, 100% { transform: translateY(0)   rotate(0deg);  }
+  25%       { transform: translateY(-9px) rotate(-4deg); }
+  75%       { transform: translateY(-4px) rotate(4deg);  }
+}
+
+/* Elastic pop-in for cards and circles */
+@keyframes pop-in {
+  0%   { transform: scale(0) rotate(-8deg); opacity: 0; }
+  65%  { transform: scale(1.14) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1)    rotate(0deg); opacity: 1; }
+}
+
+/* Bounce in from below for headings & buttons */
+@keyframes bounce-in-up {
+  0%   { transform: translateY(55px) scale(0.85); opacity: 0; }
+  55%  { transform: translateY(-10px) scale(1.06); opacity: 1; }
+  78%  { transform: translateY(4px)  scale(0.98); }
+  100% { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+/* Slide in from right – page entrance */
+@keyframes slide-in-right {
+  from { transform: translateX(70px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Wiggle – for strip character hover */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  15%       { transform: rotate(-14deg) scale(1.18); }
+  30%       { transform: rotate(12deg)  scale(1.22); }
+  45%       { transform: rotate(-8deg); }
+  65%       { transform: rotate(6deg);  }
+  80%       { transform: rotate(-2deg); }
+}
+
+/* Tada – for success messages */
+@keyframes tada {
+  0%         { transform: scale(1)   rotate(0deg);  }
+  10%, 20%   { transform: scale(0.9) rotate(-3deg); }
+  30%, 50%, 70%, 90% { transform: scale(1.22) rotate(3deg); }
+  40%, 60%, 80%      { transform: scale(1.22) rotate(-3deg);}
+  100%       { transform: scale(1)   rotate(0deg);  }
+}
+
+/* XP points floating upward */
+@keyframes xp-float {
+  0%   { transform: translateY(0)     scale(1);   opacity: 1; }
+  70%  { transform: translateY(-90px) scale(1.3); opacity: 0.9; }
+  100% { transform: translateY(-120px) scale(0.9); opacity: 0; }
+}
+
+/* Confetti piece falling */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg)   scaleX(1); opacity: 1; }
+  50%  { transform: translateY(45vh)  rotate(360deg) scaleX(-1);}
+  100% { transform: translateY(105vh) rotate(720deg) scaleX(1);  opacity: 0; }
+}
+
+/* Confetti horizontal drift */
+@keyframes confetti-drift {
+  0%, 100% { margin-left: 0; }
+  30%       { margin-left: 22px; }
+  70%       { margin-left: -22px; }
+}
+
+/* Pulsing glow ring for focused inputs */
+@keyframes glow-ring {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 111, 145, 0.42); }
+  50%       { box-shadow: 0 0 0 7px rgba(255, 111, 145, 0.18), 0 0 22px rgba(255, 111, 145, 0.28); }
+}
+
+/* Rubber-band elastic button press */
+@keyframes rubber-band {
+  0%   { transform: scale(1); }
+  30%  { transform: scaleX(1.24) scaleY(0.83); }
+  55%  { transform: scaleX(0.88) scaleY(1.08); }
+  80%  { transform: scaleX(1.05) scaleY(0.97); }
+  100% { transform: scale(1); }
+}
+
+/* Sticker drop-in for achievement badges */
+@keyframes sticker-drop {
+  0%   { transform: translateY(-40px) rotate(-12deg) scale(0.65); opacity: 0; }
+  60%  { transform: translateY(6px)   rotate(3deg)  scale(1.1);  opacity: 1; }
+  80%  { transform: translateY(-3px)  rotate(-1deg) scale(0.97); }
+  100% { transform: translateY(0)     rotate(0deg)  scale(1);    opacity: 1; }
+}
+
+/* Shimmer sweep for progress fill */
+@keyframes shimmer-sweep {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+/* Heartbeat – success icons */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.28); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.18); }
+  70%       { transform: scale(1); }
+}
+
+/* Star spin */
+@keyframes star-spin {
+  from { transform: rotate(0deg)   scale(1); }
+  50%  { transform: rotate(180deg) scale(1.35); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+
+/* Coin pop for XP award */
+@keyframes coin-pop {
+  0%   { transform: scale(0) rotateY(0deg);   opacity: 0; }
+  50%  { transform: scale(1.3) rotateY(180deg); opacity: 1; }
+  100% { transform: scale(1)   rotateY(360deg); opacity: 1; }
+}
+
+/* Achievement toast slide in */
+@keyframes toast-slide-in {
+  from { transform: translateX(120%) scale(0.85); opacity: 0; }
+  60%  { transform: translateX(-8%)  scale(1.04); opacity: 1; }
+  to   { transform: translateX(0)    scale(1); }
+}
+
+/* Neon glow for active step */
+@keyframes neon-glow {
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(255,111,145,0.6),  0 4px 15px rgba(255,111,145,0.4); }
+  50%       { box-shadow: 0 0 18px 6px rgba(255,154,60,0.7),  0 4px 25px rgba(255,154,60,0.5); }
+}
+
+/* Wobble for empty required fields */
+@keyframes wobble {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-7px) rotate(-2deg); }
+  30%       { transform: translateX(6px)  rotate(2deg);  }
+  45%       { transform: translateX(-5px) rotate(-1deg); }
+  60%       { transform: translateX(4px)  rotate(1deg);  }
+  75%       { transform: translateX(-2px); }
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+.text-center {
+  text-align: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+/* ===================================
+   Responsive Breakpoints
+   =================================== */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-md);
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px; /* minimum readable size for young students */
+  }
+
+  /* Prevent iOS from auto-zooming when an input is focused.
+     At 13px root, 1rem = 13px which is below the 16px iOS threshold,
+     so we pin all text inputs to a hard 16px. */
+  input[type="text"],
+  input[type="password"],
+  textarea,
+  .form-input {
+    font-size: 16px !important;
+  }
+
+  /* Make sure small buttons stay touch-friendly */
+  .btn {
+    min-height: 48px;
+    font-size: var(--font-md);
+  }
+}

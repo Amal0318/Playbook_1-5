@@ -1,0 +1,157 @@
+/**
+ * Ideate Page Styles
+ */
+
+.ideate-page .page-content {
+  background: var(--bg-1, #111112);
+}
+
+/* Brainstorm section */
+.brainstorm-section {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.brainstorm-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.brainstorm-header h2 {
+  font-size: var(--font-xxl);
+  color: var(--color-purple);
+}
+
+.brainstorm-emoji {
+  font-size: 2.5rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Ideas grid */
+.ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+/* Idea boxes */
+.idea-box {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: var(--bg-2, #18181B);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: all var(--transition-normal);
+  border-top: 4px solid;
+  border-left: 1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-right: 1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-bottom: 1px solid var(--border-default, rgba(255,255,255,0.12));
+}
+
+.idea-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.idea-box-red { border-top-color: var(--color-red); }
+.idea-box-orange { border-top-color: var(--color-orange); }
+.idea-box-yellow { border-top-color: var(--color-yellow); }
+.idea-box-green { border-top-color: var(--color-green); }
+.idea-box-blue { border-top-color: var(--color-blue); }
+.idea-box-purple { border-top-color: var(--color-purple); }
+
+.idea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.idea-number {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.idea-emoji {
+  font-size: 1.8rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.idea-input {
+  width: 100%;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  font-size: var(--font-md);
+  resize: vertical;
+  min-height: 100px;
+  transition: all var(--transition-fast);
+}
+
+.idea-input:focus {
+  border-color: var(--color-purple);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+.idea-input::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* Brainstorm tips */
+.brainstorm-tips {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.brainstorm-tips h3 {
+  font-size: var(--font-xl);
+  color: var(--color-green);
+  margin-bottom: var(--spacing-md);
+}
+
+.brainstorm-tips ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.brainstorm-tips li {
+  font-size: var(--font-md);
+  color: var(--text-dark);
+  padding: var(--spacing-sm) 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ideas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ideas-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .brainstorm-tips ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Prevent iOS auto-zoom in idea text areas */
+  .idea-input,
+  .idea-textarea {
+    font-size: 16px !important;
+  }
+}

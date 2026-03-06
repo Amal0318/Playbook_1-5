@@ -1,0 +1,14 @@
+/* ── HeroCanvas fills its parent; positioned absolute so content sits above ── */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none; /* allow mouse-through by default */
+}
+
+/* When used as a full-page background, re-enable pointer events for repulsion */
+.hero-canvas-interactive {
+  pointer-events: auto;
+}

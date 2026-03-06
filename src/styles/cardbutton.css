@@ -1,0 +1,233 @@
+/**
+ * CardButton Component Styles
+ */
+
+.card-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  border: 3px dashed rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+  text-align: center;
+  color: white;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  outline: 3px solid rgba(255, 255, 255, 0.30);
+  outline-offset: 3px;
+  transform: rotate(-1deg);
+}
+
+/* Size variations */
+.card-button-small {
+  padding: var(--spacing-sm);
+  min-height: 80px;
+}
+
+.card-button-medium {
+  padding: var(--spacing-md);
+  min-height: 120px;
+}
+
+.card-button-large {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  min-height: 148px;
+}
+
+/* Sticker alternating tilt */
+.card-grid > .card-button:nth-child(even),
+.card-button:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+/* Hover effects */
+.card-button:hover {
+  transform: rotate(0deg) translateY(-12px) scale(1.05);
+  border-style: solid;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+}
+
+.card-button:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Disabled state */
+.card-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.card-button.disabled:hover {
+  transform: none;
+}
+
+/* Card elements */
+.card-emoji {
+  font-size: 2.8rem;
+  margin-bottom: var(--spacing-sm);
+  animation: float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.15));
+}
+
+.card-button-small .card-emoji {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-button-large .card-emoji {
+  font-size: 4.5rem;
+}
+
+.card-title {
+  font-size: var(--font-xl);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+  letter-spacing: 0.01em;
+}
+
+.card-button-small .card-title {
+  font-size: var(--font-md);
+}
+
+.card-button-large .card-title {
+  font-size: var(--font-xxl);
+  line-height: 1.2;
+}
+
+.card-description {
+  font-size: var(--font-sm);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  color: #FFF3B0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin-top: var(--spacing-sm);
+  opacity: 1;
+}
+
+.card-button-large .card-description {
+  font-size: var(--font-md);
+}
+
+/* Sparkle decoration */
+.card-sparkle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.4rem;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card-button:hover .card-sparkle {
+  opacity: 1;
+  animation: float 0.8s ease-in-out infinite;
+}
+
+/* ── GAME ANIMATIONS ── */
+
+/* Shimmer sweep on hover */
+.card-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255,255,255,0.38) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  background-position: -200% 0;
+  transition: background-position 0s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.card-button:hover::before {
+  background-position: 200% 0;
+  transition: background-position 0.4s ease;
+}
+
+/* Click ripple ring */
+.card-button:active {
+  animation: rubber-band 0.4s ease forwards;
+}
+
+/* Card emoji: each card emoji has unique float timing */
+.cards-grid .card-button:nth-child(1) .card-emoji { animation-delay: 0.0s; }
+.cards-grid .card-button:nth-child(2) .card-emoji { animation-delay: 0.3s; }
+.cards-grid .card-button:nth-child(3) .card-emoji { animation-delay: 0.6s; }
+.cards-grid .card-button:nth-child(4) .card-emoji { animation-delay: 0.9s; }
+.cards-grid .card-button:nth-child(5) .card-emoji { animation-delay: 1.2s; }
+.cards-grid .card-button:nth-child(6) .card-emoji { animation-delay: 1.5s; }
+.cards-grid .card-button:nth-child(7) .card-emoji { animation-delay: 1.8s; }
+
+/* Step-number badge on top-left */
+.card-step-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 26px;
+  height: 26px;
+  background: rgba(255,255,255,0.30);
+  border: 2px solid rgba(255,255,255,0.55);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-button-large {
+    padding: var(--spacing-lg);
+    min-height: 140px;
+  }
+  
+  .card-emoji {
+    font-size: 2.5rem;
+  }
+  
+  .card-button-large .card-emoji {
+    font-size: 3rem;
+  }
+  
+  .card-title {
+    font-size: var(--font-lg);
+  }
+  
+  .card-button-large .card-title {
+    font-size: var(--font-xl);
+  }
+}
+
+/* Touch-friendly on mobile: full width, comfortable tap area */
+@media (max-width: 480px) {
+  .card-button {
+    min-height: 80px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card-button-large {
+    min-height: 110px;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .card-description {
+    font-size: var(--font-sm);
+  }
+}

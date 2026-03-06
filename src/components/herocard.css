@@ -1,0 +1,265 @@
+/* ════════════════════════════════════════════════════════
+   HeroCard — Cinematic 3-D step card
+   ════════════════════════════════════════════════════════ */
+
+/* Scene wrapper — provides stagger entry + perspective container */
+.hc-scene {
+  opacity: 0;
+  transform: translateY(50px) scale(0.88);
+  animation: hc-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes hc-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Main card shell ── */
+.hc-card {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  border-radius: 18px;
+  padding: 1.4rem 1.2rem 1.1rem;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  /* Inner border — overridden by the conic ring */
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.hc-card:hover {
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(255, 255, 255, 0.04);
+}
+
+/* Animated conic-gradient energy ring */
+.hc-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  z-index: 0;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+  animation: hc-ring-spin 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0, #fff 0) content-box,
+    linear-gradient(#fff 0, #fff 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 2px;
+}
+
+.hc-card:hover .hc-ring {
+  opacity: 1;
+  animation-duration: 1.8s;
+}
+
+@keyframes hc-ring-spin {
+  to { filter: hue-rotate(360deg); }
+}
+
+/* Holographic shimmer */
+.hc-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Step number badge */
+.hc-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #fff;
+  z-index: 10;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  border: 2px solid rgba(255,255,255,0.25);
+  animation: hc-badge-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hc-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+
+/* Hero emoji orb */
+.hc-hero-blob {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.3rem auto 0.5rem;
+  z-index: 2;
+}
+
+.hc-hero-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  animation: hc-glow-pulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes hc-glow-pulse {
+  from { transform: scale(0.85); opacity: 0.6; }
+  to   { transform: scale(1.15); opacity: 1;   }
+}
+
+.hc-hero-initial {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 0 24px var(--hero-glow, #fff);
+  animation: hc-float 3.5s ease-in-out infinite;
+  letter-spacing: -0.04em;
+}
+
+@keyframes hc-float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-7px); }
+}
+
+/* Hero name */
+.hc-hero-name {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.1rem;
+  z-index: 2;
+  text-shadow: 0 0 18px currentColor;
+  animation: hc-neon-flicker 5s ease-in-out infinite;
+}
+
+@keyframes hc-neon-flicker {
+  0%, 96%, 100% { opacity: 1;    }
+  97%           { opacity: 0.75; }
+  98%           { opacity: 1;    }
+  99%           { opacity: 0.8;  }
+}
+
+.hc-hero-role {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  z-index: 2;
+  margin-bottom: 0.5rem;
+}
+
+/* Thin divider line */
+.hc-divider {
+  width: 80%;
+  height: 1px;
+  margin: 0.4rem auto;
+  z-index: 2;
+  opacity: 0.6;
+}
+
+/* Step info */
+.hc-step-title {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  z-index: 2;
+  letter-spacing: 0.02em;
+}
+
+.hc-step-desc {
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.45;
+  z-index: 2;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.01em;
+}
+
+/* CTA arrow */
+.hc-cta {
+  margin-top: auto;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+  border-radius: 20px;
+  padding: 0.28rem 0.9rem;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hc-card:hover .hc-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Locked overlay */
+.hc-card--locked {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
+.hc-locked-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  z-index: 20;
+  backdrop-filter: blur(3px);
+}
+
+.hc-lock-icon  {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.9);
+}
+.hc-lock-text  { font-family: var(--font-primary, 'Inter', sans-serif); font-size: 0.65rem; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hc-card    { min-height: 230px; padding: 1.1rem 0.9rem; }
+  .hc-hero-initial { font-size: 2.2rem; }
+  .hc-hero-name  { font-size: 0.88rem; }
+}

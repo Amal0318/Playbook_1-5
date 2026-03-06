@@ -1,0 +1,366 @@
+/**
+ * Navbar — Professional dark minimal
+ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 56px;
+  background: rgba(8,8,8,0.82);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-container {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+.navbar-brand:hover { opacity: 0.8; }
+
+.navbar-wordmark {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-divider {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--border-default);
+}
+
+.navbar-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-1);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* User section */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-greeting {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.01em;
+}
+
+/* XP badge */
+.navbar-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(108,99,255,0.15);
+  border: 1px solid rgba(108,99,255,0.35);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.stars-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.stars-count {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text-1);
+  min-width: 1ch;
+  text-align: center;
+}
+
+/* Avatar / logout buttons */
+.navbar-profile-btn,
+.navbar-logout-btn {
+  background: var(--bg-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  padding: 0.25rem 0.7rem;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.navbar-profile-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.navbar-avatar-initial {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+
+.navbar-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.navbar-profile-btn:hover,
+.navbar-logout-btn:hover {
+  background: var(--bg-3);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .navbar-title    { display: none; }
+  .navbar-divider  { display: none; }
+  .user-greeting   { display: none; }
+  .navbar-container { padding: 0 1rem; }
+}
+
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-decoration: none;
+  transition: transform var(--transition-normal);
+}
+
+.navbar-brand:hover {
+  transform: scale(1.02);
+}
+
+.navbar-icon {
+  font-size: 1.8rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.navbar-title {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  font-family: var(--font-heading);
+  color: white;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.2);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+}
+
+.user-greeting {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--font-md);
+}
+
+.user-name {
+  color: white;
+  font-weight: 700;
+  font-size: var(--font-lg);
+}
+
+.user-avatar {
+  font-size: 1.5rem;
+  margin-left: var(--spacing-sm);
+}
+
+/* Profile + Logout buttons */
+.navbar-profile-btn,
+.navbar-logout-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.50);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-size: var(--font-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: white;
+  padding: 0.25rem 0.7rem;
+  transition: background 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.navbar-profile-btn {
+  font-size: 1.4rem;
+  padding: 0.1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.navbar-profile-btn:hover,
+.navbar-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.40);
+  transform: scale(1.06);
+}
+
+/* XP / Star reward badge */
+.navbar-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: linear-gradient(135deg, #FFE566 0%, #FFB347 100%);
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(255, 180, 0, 0.45);
+  margin-right: var(--spacing-xs);
+  animation: starPulse 2.5s ease-in-out infinite;
+}
+
+.stars-icon {
+  font-size: 1rem;
+}
+
+.stars-count {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--font-md);
+  color: #7B3F00;
+  min-width: 1.2ch;
+  text-align: center;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(255,180,0,0.45); }
+  50%       { transform: scale(1.08); box-shadow: 0 4px 14px rgba(255,180,0,0.65); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .navbar-title {
+    font-size: var(--font-lg);
+  }
+  
+  .navbar-icon {
+    font-size: 1.2rem;
+  }
+  
+  .navbar-user {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .user-greeting {
+    display: none;
+  }
+  
+  .user-name {
+    font-size: var(--font-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-icon:first-child {
+    display: none;
+  }
+  
+  .navbar-title {
+    font-size: var(--font-md);
+  }
+}
+
+/* Tiny phones — collapse user pill to just the avatar emoji */
+@media (max-width: 380px) {
+  .navbar {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .navbar-title {
+    font-size: var(--font-sm);
+  }
+
+  .navbar-user {
+    padding: var(--spacing-xs);
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .user-avatar {
+    margin-left: 0;
+    font-size: 1.4rem;
+  }
+}

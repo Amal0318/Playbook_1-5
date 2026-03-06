@@ -1,0 +1,586 @@
+/* ══════════════════════════════════════════════════════
+   HeroPanel — Cinematic Marvel / DC character banner
+   Uses real character portrait images + Twemoji icons
+   ══════════════════════════════════════════════════════ */
+
+/* ── Outer banner ─────────────────────────────────── */
+.hp-banner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+  animation: hp-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  min-height: 140px;
+}
+.hp-banner:hover {
+  box-shadow: 0 12px 44px rgba(0,0,0,0.65), 0 0 0 2px var(--accent, #FFD600);
+  transform: translateY(-2px);
+}
+
+@keyframes hp-slide-in {
+  from { opacity: 0; transform: translateY(-20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+/* ── Scanline HUD texture ─────────────────────────── */
+.hp-scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Corner bracket accents ───────────────────────── */
+.hp-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid;
+  pointer-events: none;
+  z-index: 4;
+  animation: hp-ring-pulse 3s ease-in-out infinite;
+}
+.hp-ring-tl { top:  7px; left:  7px; border-right: none; border-bottom: none; border-radius: 3px 0 0 0; }
+.hp-ring-tr { top:  7px; right: 7px; border-left:  none; border-bottom: none; border-radius: 0 3px 0 0; }
+.hp-ring-bl { bottom: 7px; left:  7px; border-right: none; border-top:  none; border-radius: 0 0 0 3px; }
+.hp-ring-br { bottom: 7px; right: 7px; border-left:  none; border-top:  none; border-radius: 0 0 3px 0; }
+@keyframes hp-ring-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.75; }
+}
+
+/* ── Universe badge ───────────────────────────────── */
+.hp-universe-badge {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #fff;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  z-index: 5;
+  text-shadow: none;
+}
+
+/* ── Step word ────────────────────────────────────── */
+.hp-step-word {
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  z-index: 5;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════
+   CHARACTER PORTRAIT — left column
+   ══════════════════════════════════════════════════════ */
+.hp-portrait-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px 8px;
+  z-index: 1;
+}
+
+/* Radial glow behind image */
+.hp-portrait-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  z-index: 0;
+  animation: hp-glow-pulse 3s ease-in-out infinite alternate;
+}
+@keyframes hp-glow-pulse {
+  from { opacity: 0.6; transform: scale(0.88); }
+  to   { opacity: 1;   transform: scale(1.08); }
+}
+
+/* Thin horizontal accent lines above/below frame */
+.hp-portrait-line {
+  width: 70%;
+  height: 2px;
+  border-radius: 2px;
+  position: relative;
+  z-index: 2;
+}
+.hp-portrait-line--top    { margin-bottom: 5px; }
+.hp-portrait-line--bottom { margin-top: 5px; }
+
+/* Character image frame */
+.hp-portrait-frame {
+  position: relative;
+  z-index: 2;
+  width: 88px;
+  height: 104px;
+  border: 2px solid;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+
+/* Actual portrait image */
+.hp-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.hp-banner:hover .hp-portrait-img {
+  transform: scale(1.06);
+}
+
+/* Fallback monogram when image fails */
+.hp-portrait-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(0,0,0,0.4);
+}
+.hp-fallback-silhouette {
+  width: 50px;
+  height: 60px;
+  color: var(--accent, #FFD600);
+  opacity: 0.5;
+  position: absolute;
+}
+.hp-fallback-mono {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 20px currentColor;
+}
+
+/* Solid accent bar at bottom of portrait column */
+.hp-portrait-bar {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  animation: hp-bar-glow 2s ease-in-out infinite alternate;
+}
+@keyframes hp-bar-glow {
+  from { box-shadow: none; }
+  to   { box-shadow: 0 0 8px var(--accent, #FFD600); }
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO BODY — right text column
+   ══════════════════════════════════════════════════════ */
+.hp-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 14px 70px 10px 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Name + alias */
+.hp-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.hp-name {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 0 22px var(--accent, #fff);
+  animation: hp-neon-flicker 7s ease-in-out infinite;
+}
+@keyframes hp-neon-flicker {
+  0%, 93%, 100% { opacity: 1;    }
+  94%            { opacity: 0.65; }
+  95%            { opacity: 1;    }
+  96%            { opacity: 0.7;  }
+}
+.hp-alias {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.42);
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+/* ── Power icons row ─────────────────────────────── */
+.hp-power-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.15rem 0;
+}
+.hp-pwr-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.hp-pwr-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.hp-banner:hover .hp-pwr-icon {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px var(--accent, #fff));
+}
+.hp-pwr-label {
+  font-size: 0.5rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 40px;
+  line-height: 1.1;
+}
+
+/* ── Quote ─────────────────────────────────────────── */
+.hp-quote {
+  font-size: 0.79rem;
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  line-height: 1.45;
+  border-left: 2.5px solid;
+  padding-left: 0.65rem;
+  margin: 0.1rem 0 0;
+}
+
+/* ── Expandable mission tip ──────────────────────── */
+.hp-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.88);
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: max-height 0.4s ease, opacity 0.32s ease, transform 0.32s ease;
+}
+.hp-tip--visible {
+  max-height: 130px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.hp-tip-target {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1;
+}
+
+/* Toggle hint */
+.hp-toggle-hint {
+  font-size: 0.63rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.hp-banner:hover .hp-toggle-hint {
+  color: rgba(255,255,255,0.55);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 600px) {
+  .hp-banner        { flex-direction: column; min-height: unset; }
+  .hp-portrait-wrap { width: 100%; flex-direction: row; padding: 10px 10px 0; gap: 10px; }
+  .hp-portrait-frame { width: 68px; height: 80px; }
+  .hp-portrait-line { display: none; }
+  .hp-portrait-bar  { align-self: flex-end; }
+  .hp-body          { padding: 6px 10px 12px; }
+  .hp-name          { font-size: 1.1rem; }
+  .hp-ring-bl, .hp-ring-br { display: none; }
+  .hp-step-word, .hp-universe-badge { right: 8px; }
+}
+
+/* ── Reduced motion ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hp-banner, .hp-portrait-glow, .hp-ring,
+  .hp-portrait-bar, .hp-name { animation: none !important; }
+  .hp-banner { transform: none !important; }
+}
+
+.hp-banner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.9rem 1.2rem 0.9rem 1rem;
+  border-radius: 14px;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  border: 1.5px solid rgba(255,255,255,0.09);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.4);
+  transition: box-shadow 0.25s ease;
+  animation: hp-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hp-slide-in {
+  from { opacity: 0; transform: translateY(-18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+.hp-banner:hover {
+  box-shadow: 0 10px 40px rgba(0,0,0,0.55), 0 0 0 1.5px var(--accent, #FFD600);
+}
+
+/* Scanline / HUD texture overlay */
+.hp-scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(255,255,255,0.018) 3px, rgba(255,255,255,0.018) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Corner ring accents */
+.hp-ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border: 2px solid;
+  opacity: 0.4;
+  border-radius: 4px;
+  pointer-events: none;
+  animation: hp-ring-spin 5s linear infinite;
+}
+.hp-ring-tl { top:  6px; left:  6px; border-right: none; border-bottom: none; }
+.hp-ring-tr { top:  6px; right: 6px; border-left:  none; border-bottom: none; }
+
+@keyframes hp-ring-spin {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.7; }
+}
+
+/* Universe badge (MARVEL red / DC blue) */
+.hp-universe-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #fff;
+  padding: 0.18rem 0.55rem;
+  border-radius: 20px;
+}
+
+/* Step word */
+.hp-step-word {
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  opacity: 0.8;
+}
+
+/* ── Hero emoji orb ── */
+.hp-emoji-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hp-emoji-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  animation: hp-glow 2.5s ease-in-out infinite alternate;
+}
+@keyframes hp-glow {
+  from { transform: scale(0.85); opacity: 0.65; }
+  to   { transform: scale(1.12); opacity: 1;    }
+}
+
+.hp-big-emoji {
+  font-size: 3.2rem;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  animation: hp-float 3.2s ease-in-out infinite;
+}
+@keyframes hp-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* Orbiting side emojis */
+.hp-side-emoji {
+  position: absolute;
+  font-size: 1.1rem;
+  z-index: 3;
+  animation: hp-orbit 4s linear infinite;
+  transform-origin: 0 0;
+}
+@keyframes hp-orbit {
+  from { transform: rotate(var(--orbit-deg, 0deg)) translateX(44px) rotate(0deg); }
+  to   { transform: rotate(calc(var(--orbit-deg, 0deg) + 360deg)) translateX(44px) rotate(-360deg); }
+}
+
+/* ── Text block ── */
+.hp-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hp-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hp-name {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--accent, #fff);
+  animation: hp-neon-flicker 6s ease-in-out infinite;
+}
+@keyframes hp-neon-flicker {
+  0%, 94%, 100% { opacity: 1;    }
+  95%           { opacity: 0.7;  }
+  96%           { opacity: 1;    }
+  97%           { opacity: 0.75; }
+}
+
+.hp-alias {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.hp-quote {
+  font-size: 0.80rem;
+  color: rgba(255,255,255,0.78);
+  font-style: italic;
+  line-height: 1.45;
+  border-left: 2.5px solid var(--accent, #FFD600);
+  padding-left: 0.6rem;
+  margin: 0.2rem 0 0;
+}
+
+/* Expandable tip — hidden by default */
+.hp-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: max-height 0.38s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+.hp-tip--visible {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.hp-tip-icon { flex-shrink: 0; font-size: 1rem; }
+
+/* Toggle hint */
+.hp-toggle-hint {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em;
+  text-align: right;
+  margin-top: 0.15rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hp-banner        { flex-direction: column; align-items: flex-start; padding: 0.8rem; }
+  .hp-emoji-wrap    { width: 56px; height: 56px; }
+  .hp-big-emoji     { font-size: 2.6rem; }
+  .hp-name          { font-size: 1.1rem; }
+  .hp-side-emoji    { display: none; }
+  .hp-step-word, .hp-universe-badge { position: static; margin-bottom: 0.2rem; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hp-big-emoji, .hp-emoji-glow, .hp-ring, .hp-side-emoji { animation: none !important; }
+  .hp-banner { animation: none !important; }
+}

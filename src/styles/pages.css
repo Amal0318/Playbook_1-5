@@ -1,0 +1,42 @@
+/**
+ * Pages Common Styles
+ * Shared styles for all page components
+ */
+
+/* Already included base styles in layout.css */
+/* This file contains additional page-specific patterns */
+
+/* Challenge Page */
+.challenge-page .input-card {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Empathize Page */
+.empathize-page .questions-grid {
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Find User Page */
+.find-user-page .profile-form .input-card {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Animation for page entrance */
+.page-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Fun name input special styling */
+.fun-name-input {
+  font-size: var(--font-xl) !important;
+  text-align: center;
+  font-weight: 600;
+  color: var(--accent, #6C63FF);
+  background: var(--bg-3, #212126);
+}
+
+.fun-name-input::placeholder {
+  font-size: var(--font-lg);
+  font-weight: 400;
+  color: var(--text-3, rgba(245,245,247,0.32));
+}

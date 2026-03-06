@@ -1,0 +1,1010 @@
+/* =====================================================
+   Book Page Layout  — dark editorial style
+   Left strip  +  dark main area
+   ===================================================== */
+
+/* ── Wrapper ── */
+.book-wrapper {
+  display: flex;
+  min-height: calc(100vh - 56px);   /* navbar is 56px */
+  background: var(--bg-0, #080808);
+}
+
+/* =====================================================
+   LEFT STRIP — dark editorial index tab
+   ===================================================== */
+.book-strip {
+  width: 80px;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 0 1rem;
+  position: relative;
+  background: var(--bg-2, #18181B) !important;
+  border-right: 1px solid var(--border-subtle, rgba(255,255,255,0.07));
+  overflow: hidden;
+}
+
+/* Subtle top accent line */
+.book-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent, #6C63FF);
+}
+
+/* Step number */
+.strip-step-num {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent, #6C63FF);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* Section title — rotated vertical text */
+.strip-title-block {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0;
+}
+
+.strip-title-text {
+  display: block;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-2, rgba(245,245,247,0.58));
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   MAIN DARK AREA
+   ===================================================== */
+.book-main {
+  flex: 1;
+  padding: 1.6rem 2.4rem 5rem;
+  background: var(--bg-0, #080808);
+  overflow-y: auto;
+  min-width: 0;          /* prevents grid blowout */
+}
+
+/* Page heading */
+.book-page-heading {
+  margin-bottom: 1.6rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.07));
+}
+
+.book-page-title {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 2.1rem;
+  font-weight: bold;
+  color: var(--text-1, #F5F5F7);
+  margin-bottom: 0.35rem;
+  line-height: 1.2;
+}
+
+.book-page-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-2, rgba(245,245,247,0.58));
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+/* =====================================================
+   CIRCLE INPUTS  (Empathize / Ideate pages)
+   ===================================================== */
+.circles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem 2.8rem;
+  justify-items: center;
+  margin-bottom: 1.8rem;
+}
+
+.circle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.circle-label {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.82rem;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent, #6C63FF);
+  text-align: center;
+  max-width: 175px;
+  line-height: 1.3;
+}
+
+/* The circle border container */
+.circle-input-wrap {
+  width: 175px;
+  height: 175px;
+  border: 2.5px solid var(--accent, #6C63FF);
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-3, #212126);
+  box-shadow: 0 2px 12px rgba(108,99,255,0.12);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.circle-input-wrap:focus-within {
+  box-shadow: 0 0 0 4px rgba(108,99,255,0.22), 0 4px 20px rgba(108,99,255,0.18);
+}
+
+/* Textarea lives inside the circle — clipped by border-radius */
+.circle-input-wrap textarea {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  color: var(--text-1, #F5F5F7);
+  text-align: center;
+  padding: 0;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.circle-input-wrap textarea::placeholder {
+  color: var(--text-3, rgba(245,245,247,0.32));
+}
+
+/* =====================================================
+   SHARED BOOK-STYLE CARDS  (used by Challenge etc.)
+   ===================================================== */
+.book-card {
+  background: var(--bg-2, #18181B);
+  border: 1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-left: 5px solid var(--accent, #6C63FF);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.1rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.book-card:hover {
+  box-shadow: 0 5px 24px rgba(0,0,0,0.3);
+  transform: translateX(3px);
+}
+
+.book-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.05rem;
+  color: var(--text-1, #F5F5F7);
+  margin-bottom: 0.35rem;
+}
+
+.book-card-hint {
+  font-size: 0.84rem;
+  color: var(--text-3, rgba(245,245,247,0.32));
+  margin-bottom: 0.6rem;
+}
+
+.book-card textarea,
+.book-card input[type="text"] {
+  width: 100%;
+  border: 1.5px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 1rem;
+  color: var(--text-1, #F5F5F7);
+  background: var(--bg-3, #212126);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.book-card textarea::placeholder,
+.book-card input[type="text"]::placeholder {
+  color: var(--text-3, rgba(245,245,247,0.32));
+}
+
+.book-card textarea:focus,
+.book-card input[type="text"]:focus {
+  border-color: var(--accent, #6C63FF);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.18);
+}
+
+/* Colour accent variants for left border */
+.book-card-red    { border-left-color: #E53E3E; }
+.book-card-orange { border-left-color: #DD6B20; }
+.book-card-yellow { border-left-color: #D69E2E; }
+.book-card-green  { border-left-color: #38A169; }
+.book-card-blue   { border-left-color: #3182CE; }
+.book-card-purple { border-left-color: #6B46C1; }
+.book-card-pink   { border-left-color: #D53F8C; }
+.book-card-teal   { border-left-color: #2C7A7B; }
+.book-card-gold   { border-left-color: #B7791F; }
+
+/* =====================================================
+   FEELINGS TWO-COLUMN (Feelings page)
+   ===================================================== */
+.book-feelings-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  margin-bottom: 1.8rem;
+}
+
+.book-feelings-col {
+  background: var(--bg-2, #18181B);
+  border: 1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+
+.book-feelings-col--sad  { border-top: 5px solid #E53E3E; }
+.book-feelings-col--happy{ border-top: 5px solid #38A169; }
+
+.book-feelings-col-title {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.1rem;
+  color: var(--text-1, #F5F5F7);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.book-feelings-col-sub {
+  font-size: 0.83rem;
+  color: var(--text-3, rgba(245,245,247,0.32));
+  margin-bottom: 0.9rem;
+}
+
+.book-feeling-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.book-feeling-num {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1rem;
+  color: var(--text-3, rgba(245,245,247,0.32));
+  width: 1.2rem;
+  flex-shrink: 0;
+}
+
+.book-feeling-row input[type="text"] {
+  flex: 1;
+  border: 1.5px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  background: var(--bg-3, #212126);
+  color: var(--text-1, #F5F5F7);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.book-feeling-row input[type="text"]::placeholder {
+  color: var(--text-3, rgba(245,245,247,0.32));
+}
+
+.book-feeling-row input:focus { border-color: var(--color-pink, #FF375F); box-shadow: 0 0 0 3px rgba(255,55,95,0.15); }
+.book-feelings-col--happy .book-feeling-row input:focus { border-color: var(--success, #30D158); box-shadow: 0 0 0 3px rgba(48,209,88,0.15); }
+
+.book-feelings-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.3rem;
+  padding-top: 2.5rem;
+}
+
+.book-feelings-divider-arrow { font-size: 1.6rem; }
+.book-feelings-divider-text  {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.8rem;
+  color: var(--text-3, rgba(245,245,247,0.32));
+  text-align: center;
+}
+
+/* =====================================================
+   IDEAS GRID  (Ideate circles / boxes)
+   ===================================================== */
+.book-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem 2.4rem;
+  justify-items: center;
+  margin-bottom: 1.8rem;
+}
+
+.book-idea-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.book-idea-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.82rem;
+  color: var(--text-2, rgba(245,245,247,0.58));
+}
+
+.book-idea-badge span { font-size: 1rem; }
+
+/* =====================================================
+   VALIDATION TABLE CLEAN (ValidateIdeas)
+   ===================================================== */
+.book-validate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.book-validate-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.8fr 0.7fr;
+  gap: 0.8rem;
+  align-items: center;
+  background: var(--bg-2, #18181B);
+  border: 1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+
+.book-validate-num {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.8rem;
+  color: var(--text-3, rgba(245,245,247,0.32));
+  margin-bottom: 0.2rem;
+}
+
+.book-validate-row input[type="text"] {
+  width: 100%;
+  border: 1.5px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius: 9px;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 0.93rem;
+  color: var(--text-1, #F5F5F7);
+  outline: none;
+  background: var(--bg-3, #212126);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.book-validate-row input[type="text"]::placeholder { color: var(--text-3, rgba(245,245,247,0.32)); }
+.book-validate-row input[type="text"]:focus { border-color: var(--accent, #6C63FF); box-shadow: 0 0 0 3px rgba(108,99,255,0.18); }
+
+.book-score-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.book-score-wrap input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent, #6C63FF);
+}
+
+.book-score-value {
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1.1rem;
+  color: var(--accent, #6C63FF);
+}
+
+.book-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.book-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 0.88rem;
+  color: var(--text-2, rgba(245,245,247,0.58));
+  cursor: pointer;
+}
+
+/* =====================================================
+   BEST IDEA HIGHLIGHT
+   ===================================================== */
+.book-best-highlight {
+  background: linear-gradient(135deg, rgba(108,99,255,0.10), rgba(0,255,163,0.06));
+  border: 1.5px dashed var(--accent, #6C63FF);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 0.95rem;
+  color: var(--text-1, #F5F5F7);
+}
+
+/* =====================================================
+   SHARED SUCCESS + BUTTONS (all book pages)
+   ===================================================== */
+.book-success {
+  text-align: center;
+  background: rgba(48,209,88,0.08);
+  border: 1.5px solid rgba(48,209,88,0.30);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-heading, 'Syne', sans-serif);
+  font-size: 1rem;
+  color: var(--success, #30D158);
+  margin-bottom: 1rem;
+}
+
+.book-btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-default, rgba(255,255,255,0.12));
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 900px) {
+  .circles-grid   { grid-template-columns: repeat(2, 1fr); gap: 1rem 1.8rem; }
+  .book-ideas-grid{ grid-template-columns: repeat(2, 1fr); }
+  .book-validate-row { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .book-feelings-grid { grid-template-columns: 1fr; }
+  .book-feelings-divider { flex-direction: row; padding-top: 0; }
+  .book-feelings-divider-arrow { font-size: 1.2rem; }
+}
+
+@media (max-width: 640px) {
+  .book-strip {
+    width: 100%;
+    min-width: unset;
+    flex-direction: row;
+    min-height: 90px;
+    padding: 0.7rem 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .book-wrapper { flex-direction: column; }
+  .strip-chars { flex-direction: row; gap: 0.3rem; }
+  .strip-chars-top { flex: unset; padding-top: 0; }
+  .strip-char { font-size: 2.2rem; }
+  .strip-title-block { order: -1; width: 100%; text-align: center; padding: 0; }
+  .strip-title-text  { font-size: 1.1rem; }
+  .strip-icon-row    { margin: 0; }
+  .book-main { padding: 1rem 1rem 4rem; }
+  .book-page-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .circles-grid   { grid-template-columns: repeat(2, 1fr); gap: 0.8rem 1rem; }
+  .circle-input-wrap { width: 140px; height: 140px; }
+  .book-ideas-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =====================================================
+   GAME ANIMATIONS & INTERACTIVITY
+   ===================================================== */
+
+/* ── Page entrance: main area slides in from right ── */
+.book-main {
+  animation: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Page heading bounces in ── */
+.book-page-heading {
+  animation: bounce-in-up 0.55s 0.1s ease-out both;
+}
+
+/* ── Strip characters bobble continuously ── */
+.strip-char {
+  animation: bobble 3s ease-in-out infinite;
+  cursor: pointer;
+  display: inline-block;  /* required for transform to work */
+}
+.strip-char:nth-child(1) { animation-delay: 0s;    }
+.strip-char:nth-child(2) { animation-delay: 0.6s;  }
+.strip-char:nth-child(3) { animation-delay: 1.2s;  }
+.strip-char:nth-child(4) { animation-delay: 1.8s;  }
+
+/* Clicking / hovering a strip char: wild wiggle */
+.strip-char:hover {
+  animation: wiggle 0.65s ease-in-out forwards;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 0 12px rgba(255,255,255,0.8)) drop-shadow(2px 3px 5px rgba(0,0,0,0.22));
+}
+
+/* ── Book cards: staggered pop-in + hover lift ── */
+.book-card,
+.input-card {
+  animation: pop-in 0.5s ease-out both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.book-card:nth-child(1), .input-card:nth-child(1) { animation-delay: 0.05s; }
+.book-card:nth-child(2), .input-card:nth-child(2) { animation-delay: 0.12s; }
+.book-card:nth-child(3), .input-card:nth-child(3) { animation-delay: 0.19s; }
+.book-card:nth-child(4), .input-card:nth-child(4) { animation-delay: 0.26s; }
+.book-card:nth-child(5), .input-card:nth-child(5) { animation-delay: 0.33s; }
+.book-card:nth-child(6), .input-card:nth-child(6) { animation-delay: 0.40s; }
+
+.book-card:hover,
+.input-card:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.13);
+}
+
+/* ── Circles (Empathize / Ideate): staggered pop-in ── */
+.circle-item {
+  animation: pop-in 0.5s ease-out both;
+}
+.circle-item:nth-child(1) { animation-delay: 0.08s; }
+.circle-item:nth-child(2) { animation-delay: 0.18s; }
+.circle-item:nth-child(3) { animation-delay: 0.28s; }
+.circle-item:nth-child(4) { animation-delay: 0.38s; }
+.circle-item:nth-child(5) { animation-delay: 0.48s; }
+.circle-item:nth-child(6) { animation-delay: 0.58s; }
+
+/* Circle hover: lift + glow */
+.circle-item:hover .circle-input-wrap {
+  transform: scale(1.06);
+  transition: transform 0.2s ease;
+}
+
+/* Circle input: pulsing glow ring when typing */
+.circle-input-wrap:focus-within {
+  animation: glow-ring 1.6s ease-in-out infinite;
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+/* Circle label jumps up slightly on parent hover */
+.circle-item:hover .circle-label {
+  transform: translateY(-3px);
+  color: var(--accent-2, #00FFA3);
+  transition: all 0.2s;
+}
+
+/* ── All textareas / inputs: glow on focus ── */
+textarea:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+  animation: glow-ring 1.8s ease-in-out infinite;
+  outline: none;
+  border-color: var(--accent, #6C63FF) !important;
+  transform: scale(1.008);
+  transition: transform 0.15s ease;
+}
+
+/* ── Success message: TADA! ── */
+.book-success {
+  animation: tada 0.9s ease-in-out both;
+  position: relative;
+}
+.book-success::before {
+  content: '+';
+  margin-right: 0.4rem;
+  animation: star-spin 2s linear infinite;
+  display: inline-block;
+}
+.book-success::after {
+  content: '+';
+  margin-left: 0.4rem;
+  animation: star-spin 2s linear reverse infinite;
+  display: inline-block;
+}
+
+/* ── Best highlight: heartbeat ── */
+.book-best-highlight {
+  animation: bounce-in-up 0.5s ease-out both;
+}
+.book-best-highlight::before {
+  content: '*';
+  margin-right: 0.4rem;
+  animation: heartbeat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ── Buttons: bounce in, hover lift, active rubber-band ── */
+.book-btn-group .btn {
+  animation: bounce-in-up 0.55s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.book-btn-group .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.35) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: inherit;
+}
+.book-btn-group .btn:hover::after  { opacity: 1; }
+.book-btn-group .btn:nth-child(1)  { animation-delay: 0.05s; }
+.book-btn-group .btn:nth-child(2)  { animation-delay: 0.12s; }
+.book-btn-group .btn:nth-child(3)  { animation-delay: 0.19s; }
+
+.book-btn-group .btn:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+.book-btn-group .btn:active {
+  animation: rubber-band 0.4s ease forwards;
+}
+
+/* ── Validate row: hover highlight ── */
+.book-validate-row {
+  transition: background 0.2s, transform 0.2s;
+}
+.book-validate-row:hover {
+  background: var(--bg-3, #212126);
+  transform: translateX(4px);
+  border-radius: 10px;
+}
+
+/* ── Range input accent + thumb animation ── */
+input[type="range"] {
+  accent-color: var(--accent, #6C63FF);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  transition: transform 0.15s ease;
+}
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+
+/* ── Feelings items: stagger in ── */
+.feeling-item,
+.feelings-item {
+  animation: pop-in 0.45s ease-out both;
+}
+.feeling-item:nth-child(1), .feelings-item:nth-child(1) { animation-delay: 0.1s; }
+.feeling-item:nth-child(2), .feelings-item:nth-child(2) { animation-delay: 0.2s; }
+.feeling-item:nth-child(3), .feelings-item:nth-child(3) { animation-delay: 0.3s; }
+
+/* ── Progress bar: shimmer on active line + neon glow on current step ── */
+.progress-step.active .step-circle {
+  animation: neon-glow 1.8s ease-in-out infinite, pulse 1.5s ease-in-out infinite;
+}
+
+.progress-line.completed {
+  background: linear-gradient(90deg,
+    var(--color-primary) 0%,
+    var(--color-orange) 40%,
+    var(--color-yellow) 60%,
+    var(--color-primary) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer-sweep 2s linear infinite;
+}
+
+/* Completed step: tiny checkmark badge */
+.progress-step.completed .step-circle::after {
+  content: 'v';
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  background: #52C96A;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #fff;
+  font-weight: 900;
+  animation: pop-in 0.4s ease-out both;
+}
+.progress-step.completed .step-circle { position: relative; }
+
+/* ── Form row fade-in stagger ── */
+.form-row {
+  animation: slide-in-right 0.4s 0.15s ease-out both;
+}
+
+/* ── Drawing canvas entrance ── */
+canvas {
+  animation: pop-in 0.6s 0.25s ease-out both;
+  transition: box-shadow 0.25s ease;
+}
+canvas:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* ── Idea input areas pop in with stagger ── */
+.idea-card {
+  animation: pop-in 0.5s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.idea-card:hover {
+  transform: translateY(-4px) rotate(0.5deg);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+
+/* ── Checkbox / radio hover ── */
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  transform: scale(1.25);
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  animation: pop-in 0.3s ease-out;
+}
+
+/* ── Navbar links: fun underline on hover ── */
+.nav-link::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #FF6F91, #FF9A3C);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  ILLUSTRATED SCENE BACKGROUNDS — one per step (data-scene attr) ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* Step 1 — Challenge: warm orange accent glow on dark */
+.book-main[data-scene="1"] {
+  background:
+    radial-gradient(ellipse at 90% 95%, rgba(255, 154, 60, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 95%, rgba(255, 111, 97, 0.07) 0%, transparent 50%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="1"]::after {
+  content: '01';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 2 — Empathize: warm amber glow on dark */
+.book-main[data-scene="2"] {
+  background:
+    radial-gradient(ellipse at 85% 90%, rgba(214, 158, 46, 0.10) 0%, transparent 52%),
+    radial-gradient(ellipse at 5% 100%, rgba(180, 83, 9, 0.07) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="2"]::after {
+  content: '02';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 3 — Find User: blue-tinted glow on dark */
+.book-main[data-scene="3"] {
+  background:
+    radial-gradient(ellipse at 88% 92%, rgba(59, 130, 246, 0.09) 0%, transparent 52%),
+    radial-gradient(ellipse at 8% 95%, rgba(30, 107, 159, 0.06) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="3"]::after {
+  content: '03';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 4 — Feelings: pink-green glow on dark */
+.book-main[data-scene="4"] {
+  background:
+    radial-gradient(ellipse at 85% 90%, rgba(251, 113, 133, 0.09) 0%, transparent 52%),
+    radial-gradient(ellipse at 8% 95%, rgba(34, 197, 94, 0.06) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="4"]::after {
+  content: '04';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 5 — Ideate: mint-green glow on dark */
+.book-main[data-scene="5"] {
+  background:
+    radial-gradient(ellipse at 88% 92%, rgba(16, 185, 129, 0.09) 0%, transparent 52%),
+    radial-gradient(ellipse at 8% 95%, rgba(5, 150, 105, 0.06) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="5"]::after {
+  content: '05';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 6 — Validate: indigo glow on dark */
+.book-main[data-scene="6"] {
+  background:
+    radial-gradient(ellipse at 85% 90%, rgba(99, 102, 241, 0.10) 0%, transparent 52%),
+    radial-gradient(ellipse at 8% 95%, rgba(30, 54, 212, 0.06) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="6"]::after {
+  content: '06';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* Step 7 — Best Idea: purple-gold glow on dark */
+.book-main[data-scene="7"] {
+  background:
+    radial-gradient(ellipse at 85% 90%, rgba(139, 92, 246, 0.10) 0%, transparent 52%),
+    radial-gradient(ellipse at 8% 95%, rgba(234, 179, 8, 0.07) 0%, transparent 48%),
+    var(--bg-0, #080808);
+}
+.book-main[data-scene="7"]::after {
+  content: '07';
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-size: 3.4rem;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  color: var(--text-1);
+}
+
+/* book-main needs position:relative for the ::after emoji stamps */
+.book-main { position: relative; overflow: hidden; }
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  COMIC PANEL TREATMENT — thick ink outlines on interactive cards  ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+.book-card {
+  outline: 1.5px solid var(--border-subtle, rgba(255,255,255,0.07));
+  outline-offset: 2px;
+}
+.book-card:hover {
+  outline-color: var(--accent, #6C63FF);
+}
+
+.circle-input-wrap {
+  /* glowing ring on dark bg */
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12), 0 6px 18px rgba(0,0,0,0.25);
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  SCROLL REVEAL — panel-by-panel "Through Sliding Doors" effect   ║
+   ╚══════════════════════════════════════════════════════════════════╝
+   
+   JS (useScrollReveal) adds .panel-pending to off-screen elements.
+   IntersectionObserver swaps to .panel-revealed when they enter view.
+   Only elements actually below the fold on load are ever hidden.
+*/
+
+/* --- Hidden state (below fold, awaiting scroll) --- */
+.panel-pending {
+  opacity: 0 !important;
+  transform: translateY(32px) scale(0.96) !important;
+  transition:
+    opacity  0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none !important; /* pause any existing pop-in */
+}
+
+/* --- Revealed state (IntersectionObserver fires, panel slides up) --- */
+.panel-revealed {
+  animation: panel-emerge 0.62s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes panel-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stagger siblings by 80ms so multiple cards feel like a sequence */
+.book-card.panel-revealed:nth-child(2) { animation-delay: 0.08s !important; }
+.book-card.panel-revealed:nth-child(3) { animation-delay: 0.16s !important; }
+.book-card.panel-revealed:nth-child(4) { animation-delay: 0.24s !important; }
+.book-card.panel-revealed:nth-child(5) { animation-delay: 0.32s !important; }
+.book-card.panel-revealed:nth-child(6) { animation-delay: 0.40s !important; }
+
+.circle-item.panel-revealed:nth-child(2) { animation-delay: 0.07s !important; }
+.circle-item.panel-revealed:nth-child(3) { animation-delay: 0.14s !important; }
+.circle-item.panel-revealed:nth-child(4) { animation-delay: 0.21s !important; }
+.circle-item.panel-revealed:nth-child(5) { animation-delay: 0.28s !important; }
+.circle-item.panel-revealed:nth-child(6) { animation-delay: 0.35s !important; }
+
+/* Accessibility: respect reduced-motion — skip all scroll transitions */
+@media (prefers-reduced-motion: reduce) {
+  .panel-pending  { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .panel-revealed { animation: none !important; }
+}
+
